@@ -1,0 +1,3 @@
+To enable debug use command **/ps debug**.<br>
+This will print all exception happened in network thread to log.<br>
+Ignore any ClosedChannelException exceptions, they are printed when server tries to send packet to disconnected channel, which is normal.
