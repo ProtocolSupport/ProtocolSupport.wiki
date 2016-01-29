@@ -30,6 +30,11 @@ Number of threads that are used to process login packets<br>
 Default: 8<br>
 Values: any integer
 
+**protocolsupport.loginthreadskeepalive**<br>
+Amount of seconds for which not used thread is kept alive<br>
+Default: 80<br>
+Values: any integer
+
 **protocolsupport.nonblockingconection**<br>
 Use non blocking server connection (World only with late-bind enabled and only if ServerConnection wasn't initalized before ProtocolSupport load)<br>
 Default: false<br>
