@@ -41,6 +41,6 @@ Default: false<br>
 Values: true/false
 
 **protocolsupport.allowepoll**<br>
-Allow using of epoll (use-native-transport). Using native transport may result in sudden network connection break so enable this only if you are testing.
+Allow using of epoll (use-native-transport). Using native transport may result in sudden network connection break so enable this only if you are testing.<br>
 Default: false<br>
 Values: true/false
