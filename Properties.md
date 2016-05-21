@@ -34,8 +34,3 @@ Values: any integer
 Amount of seconds for which not used thread is kept alive<br>
 Default: 80<br>
 Values: any integer
-
-**protocolsupport.nonblockingconection**<br>
-Use non blocking server connection (World only with late-bind enabled and only if ServerConnection wasn't initalized before ProtocolSupport load)<br>
-Default: false<br>
-Values: true/false
