@@ -27,10 +27,10 @@ Values: pooled, unpooled
 
 **protocolsupport.loginthreads**<br>
 Number of threads that are used to process login packets<br>
-Default: 8<br>
+Default: Integer.MAX_VALUE<br>
 Values: any integer
 
 **protocolsupport.loginthreadskeepalive**<br>
 Amount of seconds for which not used thread is kept alive<br>
-Default: 80<br>
+Default: 60<br>
 Values: any integer
