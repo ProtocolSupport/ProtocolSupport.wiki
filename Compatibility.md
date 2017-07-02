@@ -1,1 +1,3 @@
-TODO: List of known incompatible plugins
+Plugin | Test version | Information
+=======+==============+============
+TODO   |              |           
