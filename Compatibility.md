@@ -1,3 +1,3 @@
-Plugin | Test version | Information
-=======+==============+============
-TODO   |              |           
+| Plugin        | Version Tested | Notes |
+| ------------- | -------------- | ----- |
+|               |                |       |
