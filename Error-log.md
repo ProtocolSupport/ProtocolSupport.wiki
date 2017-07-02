@@ -1,1 +1,0 @@
-Any errors happened on network threads are written to file ProtocolSupport-errlog.
