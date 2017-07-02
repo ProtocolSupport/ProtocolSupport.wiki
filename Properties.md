@@ -35,21 +35,6 @@ Amount of seconds for which not used thread is kept alive<br>
 Default: 60<br>
 Values: any integer
 
-**protocolsupport.errlog.enabled**
-Enables or disables error logging to file<br>
-Default: true<br>
-Values: true/false
-
-**protocolsupport.errlog.maxsize**
-Max size of error log file in bytes (max file size check is done on start only)<br>
-Default: 1024 * 1024 * 20 (20mb)<br>
-Values: any integer
-
-**protocolsupport.errlog.path**
-Path of the error log file<br>
-Default: ProtocolSupport-errlog<br>
-Values: any string
-
 **protocolsupport.replaceencoderdecoder**
 Replace standard encoders and decoders with protocolsupport ones (should produce less garbage)<br>
 Default: false<br>
