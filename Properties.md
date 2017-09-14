@@ -39,8 +39,3 @@ Values: any integer
 Replace standard encoders and decoders with protocolsupport ones (should produce less garbage)<br>
 Default: false<br>
 Values: true/false
-
-**protocolsupport.api.getconnection.checkall**
-If enabled: When using ProotocolSupportAPI::getConnection(InetSocketAddress) will additionally iterate over all connections and compare addresses after map lookup (Useful if you have plugins that change network manager socket address)<br>
-Default: false<br>
-Values: true/false
