@@ -7,6 +7,7 @@ Download latest version [Protocolsupport for Bukkit/Spigot](https://build.true-g
 
 * [ProtocolSupportLegacySupport](https://www.spigotmc.org/resources/protocolsupportlegacysupport.44742/) (Legacy bossbar/hologram/brewing/enchanting support)
 * [ProtocolSupportBungee](https://www.spigotmc.org/resources/protocolsupportbungee.8733/) (Add 1.5.2, 1.6.X clients support to your bungeecord)
+* [ClientStats](https://www.spigotmc.org/resources/clientstats-bukkit-spigot.24329/) (Track how many players joined and their versions)
 
 ## 3. See the wiki
 https://github.com/ProtocolSupport/ProtocolSupport/wiki/
