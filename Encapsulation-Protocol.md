@@ -15,10 +15,10 @@ Before  actually sending any actual game packets the client should send data of 
 
 ## Pipeline
 # Decode:
-Frame decoder -> Decompressor -> User pipeline (Packet decoder, Packet handler, etc) <br>
-_Frame decoder_: same as current mojang one http://wiki.vg/Protocol#Without_compression <br>
-_Decompressor_: only present if Has compression is true, same as current mojang one http://wiki.vg/Protocol#With_compression but compression threshold is not synched, both client and server should not check it
+**Frame decoder -> Decompressor -> User pipeline (Packet decoder, Packet handler, etc)** <br>
+**Frame decoder**: same as current mojang one http://wiki.vg/Protocol#Without_compression <br>
+**Decompressor**: only present if Has compression is true, same as current mojang one http://wiki.vg/Protocol#With_compression but compression threshold is not synched, both client and server should not check it
 # Encode:
-Frame encoder <- Compressor <- User pipeline (Packet encoder, etc) <br>
-_Frame encoder_: same as current mojang one http://wiki.vg/Protocol#Without_compression <br>
-_Compressor_: only present if Has compression is true, same as current mojang one http://wiki.vg/Protocol#With_compression but compression threshold is not synched, so both client and server may decide to compress any number of bytes
+**Frame encoder <- Compressor <- User pipeline (Packet encoder, etc)** <br>
+**Frame encoder**: same as current mojang one http://wiki.vg/Protocol#Without_compression <br>
+**Compressor**: only present if Has compression is true, same as current mojang one http://wiki.vg/Protocol#With_compression but compression threshold is not synched, so both client and server may decide to compress any number of bytes
