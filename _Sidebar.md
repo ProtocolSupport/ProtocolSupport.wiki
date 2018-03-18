@@ -8,3 +8,4 @@
    - PSPE
        - [Fake Containers](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-Fake-Containers)
        - [GodPacket](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-GodPacket)
+       - [Inventory Managing](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-Inventory-Managing)
