@@ -1,1 +1,0 @@
-(WIP) Advanced Handling concepts are explained here.
