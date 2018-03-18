@@ -164,5 +164,5 @@ The subtypes are:
 1. RELEASE_CONSUME
 
 ## Inventory Transaction
-TODO: write about extra things
+TODO: write about extra things  
 _For remapping to inventory clicks see [PSPE: Inventory Managing](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-Inventory-Managing)_
