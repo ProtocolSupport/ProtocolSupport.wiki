@@ -1,5 +1,5 @@
 # Introduction
-First of all, I can't thanks dktapps enough, he tought me most of this.  
+First of all, I can't thanks dktapps enough, he taught me most of this.  
 So.. The inventorytransaction packet..  
 It handles:
 
