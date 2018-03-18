@@ -1,6 +1,6 @@
 # Introduction
 In here is documented why we do inventory mapping the way we do it.  
-_For decoding see [PSPE: GodPacker](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-GodPacket)_  
+_For decoding see [PSPE: GodPacket](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-GodPacket)_  
 
 Using inventory transactions, encoded in the GodPacket, the PE client tries to tell us what it is doing.
 It does so by sending us what updated in its inventory. There are three things we can use:
