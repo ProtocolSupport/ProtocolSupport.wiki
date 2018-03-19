@@ -18,8 +18,11 @@ The only bright light at the end of the tunnel is that we theoretically have eno
 
 ------
 # Handling
-We will use the following format to represent transactions:
-`[{slot, amountxOldItem, amountxNewItem}, {slot, ...}]`
+We will use the following format to represent transactions:  
+`[{slot, amountxOldItem, amountxNewItem}, {slot, ...}]`  
+Budgets (surplus / deficit) are represented as follows:  
+`surpluses: [{ItemKey -> [{slot, slotAmount, amount}]}, {ItemKey -> [{slot, ...}]}]`  
+`deficits: [{ItemKey -> [{slot, slotAmount, amount}]}, {ItemKey -> [{slot, ...}]}]`
 
 ### Economics
 To get frome these transactions to clicks it's imperative to know where the items come from and where they end up.  
@@ -48,7 +51,8 @@ Here we had 0 Glass and the client wants it to be 20, so we need to get 20 glass
 Here we had 5 Glass and the client wants it to be 20. We have 15 in deficit.  
 In case of swapping we can even have a surplus and deficit in the same transaction:  
 `[{2, 5xGlass, 10xSand}]`  
-Here we have 5xGlass surplus and 10xSand deficit on the same slot.
+Here we have 5xGlass surplus and 10xSand deficit on the same slot or  
+`Surplus[Glass->{2, 5, 5}]`
 
 #### Figuring out surplus / deficit
 First we check if the old item is the same type as the new item.  
@@ -58,6 +62,8 @@ If this is not the case we can always* say that the oldItem is a surplus and the
 
 In the last case however we don't always want to deal with the surplus or deficit.  
 It is for instance meaningless to add 0xNULL to either deficit or surplus.  
+
+#### Cursor
 We also don't want to add our cursor to the surplus, _the cursor is always surplus_, because before we do any kind of clicking we'd always start with what is already in our cursor.
 
 
