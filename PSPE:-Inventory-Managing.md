@@ -52,7 +52,10 @@ Here we had 5 Glass and the client wants it to be 20. We have 15 in deficit.
 In case of swapping we can even have a surplus and deficit in the same transaction:  
 `[{2, 5xGlass, 10xSand}]`  
 Here we have 5xGlass surplus and 10xSand deficit on the same slot or  
-`Surplus[Glass->{2, 5, 5}]`
+`surpluses:[Glass->[{2, 5, 5}]] deficits:[Sand->[{2, 0, 10}]]`
+
+In both the surplus and deficit balances a slotAmount is also stored.
+This slotAmount is used in telling the server how many of an item is still present at that position.
 
 #### Figuring out surplus / deficit
 First we check if the old item is the same type as the new item.  
@@ -64,9 +67,20 @@ In the last case however we don't always want to deal with the surplus or defici
 It is for instance meaningless to add 0xNULL to either deficit or surplus.  
 
 #### Cursor
-We also don't want to add our cursor to the surplus, _the cursor is always surplus_, because before we do any kind of clicking we'd always start with what is already in our cursor.
+We will eventually have to remap these deficits and surpluses to clicks. Whether PE uses the cursor or not, to simulate all actions on PC as accurately we can we need to use the cursor to move things. Therefore we always want to start by getting rid of what we have in our cursor and end up by regetting what we want in our cursor. For this reason we use the ArrayDequeMultiMap, which is sorted to have all surplus / deficit with the cursor on top and it is also the reason why we never specify a cursor surplus. _The cursor is always surplus_. If in the end of all kinds of remapping we have an itemstack (so deficit slotamount, not amount) leftover in the cursor we can assume it gets reused in the following transaction.
 
+#### Crafting
+For some dubious reason crafting (and anvil crafting) has its transactions split.
+When expecting something like:  
+`[{2, 5xGlass, 20xGlass}]`  
+You get the following mess:  
+`[{2, 5xGlass, 0xNULL}, {2, 0xNULL, 5xGLASS}]`  
+For this reason we have rectify the surpluses or deficits to make a sensible transaction.  
+If we are adding deficit, we have to match a surplus beloning to the slot and subtract the deficit from that.  
+If we are adding surplus, we have to match a deficit beloning to the slot add add the surplus (adding surplus is effectively removing debt).  
+Of course we could have more surplus or debt in the end in which case we need to readd the surplus or debt.
 
+### Remapping
 For a simple left-click action we would excpect to see the following transactions:  
 `[{5, 20xGlass, NULL}, {CURSOR, NULL, 20xGlass}]`  
 However in POCKET inventory modes there is no cursor in PE, moving glass around would look like this:  
