@@ -81,12 +81,66 @@ If we are adding surplus, we have to match a deficit beloning to the slot add ad
 Of course we could have more surplus or debt in the end in which case we need to readd the surplus or debt.
 
 ### Remapping
+#### Simple Cases
 For a simple left-click action we would excpect to see the following transactions:  
-`[{5, 20xGlass, NULL}, {CURSOR, NULL, 20xGlass}]`  
+`[{5, 20xGlass, 0xNULL}, {CURSOR, 0xNULL, 20xGlass}]`  
+In this case we want a left-click on 5.
+
 However in POCKET inventory modes there is no cursor in PE, moving glass around would look like this:  
-`[{8, NULL, 20xGlass}, {5, 20xGlass, NULL}]`  
+`[{8, 0xNULL, 20xGlass}, {5, 20xGlass, 0xNULL}]`  
 In this case we want a left-click on 5 followed by a left-click on 8.
 
+#### Special Cases
+Because the cursor is our vessel we need to work deeply with the logics of its behaviour.
+When we have a more complex transaction such as:  
+`[{8, 20xGlass, 5xGlass}, {5, 0xNULL, 15xGlass}]`  
+We will need a left-click on 8 to get the stack into our cursor, 
+right-click 15 times on 5 and leftclick 8 again to put the remaining stack back.
 
+When dealing with swapping items or crafting different click rules might apply.
+In the worst of cases we even need a bit of cache to see what kind of situation we're in.  
+When crafting for instance, we need to keep clicking the slot until we have enough in our cursor,
+when swapping two items we need one left-click less.
+
+#### Difficult Cases
+The worst cases are nasty redistributes such as dragging actions.
+In these cases a surplus has many deficts or a deficit has many surpluses to be paid from.
+Dragging actions don't have to be so bad:  
+`[{CURSOR, 18xWOOD, 0xNULL}, {0, 0xNULL, 9xWOOD}, {1, 0xNULL, 9xWOOD}]`  
+In that situation we have:  
+`surpluses:[WOOD->[{CURSOR, 18, 18}]] deficits:[WOOD->[{0, 0, 9}, {1, 0, 9}]]`  
+So we right-click 9 times on slot 0 and suptract that from our surplus. One debt is paid.
+When we come to the next debt we see that we have 9 left to pay and 9 left to give so we can
+simple left-click on slot 2 and we're done.
+
+Now consider the following case:  
+`[{CURSOR, 19xWOOD, 1xWOOD}, {0, 0xNULL, 9xWOOD}, {1, 0xNULL, 9xWOOD}]`  
+Our surplus / deficit cache will have:  
+`surpluses:[WOOD->[{CURSOR, 19, 18}]] deficits:[WOOD->[{0, 0, 9}, {1, 0, 9}]]`  
+We can see that the surplus / debts are the same as the privious example.  
+However when we had 9 left to pay and 9 left to give the first time we now also have
+9 left to give after paying the first debt, but there are still 10 items in the Cursor.
+Based on the slotAmount we will have to decide to pay out using right-clicks and one item will be left
+in our cursor at the end. Exactly how we wanted it.
+
+#### Worst Cases
+Unluckily we aren't done with transactions yet.
+If the user descides to dragg on the following will happen and destoy our day:  
+`[{0, 9xWOOD, 6xWOOD}, {1, 9xWOOD, 6xWOOD}, {3, 0xNULL, 6xWOOD}]` 
+PE only sends changes and nothing changed in the cursor.
+However we still have that one wood in there from the privious split and we want it to be there at the end!
+This is one of the reasons we do not add cursor surplus but wrap it around from last missing deficit slotAmount.
+This way we will have the following surpluses and deficits:  
+`surpluses:[WOOD->[{CURSOR, 1, 1}, {0, 9, 3}, {1, 9, 3}]] deficits:[WOOD->[{2, 0, 6}]]`  
+Here we see again why it is so important to have our list sorted by cursor.
+If we start clicking other items before adressing the cursor everything goes wrong.  
+Now we begin with the cursor, with a left-click on 2 we pay out our one wood and remove the surplus.
+The next surplus is slot 0, we left-click it, right-click slot 2 3 times and left-click slot 0 again.
+The next surplus is slot 1, we left-click it, right-click slot 2 2 times and hmm.  
+Now we have one surplus too much.  
+To solve this, if just one surplus left and that isn't the cursor and the cursor is empty already,
+we redistribute that surplus to the cursor. 
+
+#### TODO: Write more
 Everytime we receive a GodPacket we can get new surplus and deficit and everytime we try to pay out.  
 Whenever the server sends an inventory update or the inventory is closed all surpluses and deficits are removed, the client will send us new ones.
