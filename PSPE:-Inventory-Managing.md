@@ -26,7 +26,8 @@ Budgets (surplus / deficit) are represented as follows:
 
 ### Economics
 To get frome these transactions to clicks it's imperative to know where the items come from and where they end up.  
-Figuring this out is like playing economics 😄 We start by inserting the transactions one by one and putting them into deques.
+Figuring this out is like playing economics 😄  
+We start by inserting the transactions one by one and putting them into deques.
 
 #### Surplus & Deficit
 In economics we can have surplus and deficit. We always want to pay deficit with our surplus.  
