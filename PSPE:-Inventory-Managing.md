@@ -142,6 +142,43 @@ Now we have one surplus too much.
 To solve this, if just one surplus left and that isn't the cursor and the cursor is empty already,
 we redistribute that surplus to the cursor. 
 
-#### TODO: Write more
+#### Paying debt
+Once we have all surplus and deficit cached and ready to go, 
+we can start by matching up the surplus with the deficit.
+To payout the cursor first and set it last we begin by cycling down (top to bottem) 
+the surplus and cycling up (bottem to top) the deficit.  
+We calculate the money to give to be most of our deficit, but not more than we have surplus.  
+Onto the real stuff!
+
+#### The real stuff
+To pay we first need to get the surplus into the cursor.
+We do this by left-clicking the stack, but not if the stack is:
+* Already the cursor
+* The deficit is to used in table
+* The deficit is in cursor and already has a stack and is the crafting result.
+
+The last two cases are special and are just here to spare us the first left-click.
+Since we get the surplus from slot we know there are slotAmount surplus in there right now.
+
+If the cursor is the deficit we've already transported it there with our first left-click.
+It could be the case there was already some stack in the cursor from which we are compounding.
+In that case (deficit has stack) we left click once more, because our first left-click actually
+put the items back on the surplus slot. In this slot there is now the amount of surplus and deficit combined.  
+Now we have the entire surplus stack inside the cursor, we want to pay back if we took more than our surplus was.
+Richt-clicks on surplus (there is now 0 there) and keep incrementing until we only payed what surplus we had.
+
+If the deficit is not the cursor and not used in crafting we have a normal case.
+If we have need to pay as much money as the slotamount of the surplus, we can pay out by left-clicking.
+Otherwise we need to right-click the number of times.
+Unless... We're swapping the items. This happens in the first clause and nly if the deficit and last surplus in the deque have the same slot. In that case we want to lose the last left-click because we already did it with the first.
+
+Now we can subtract the surplus and deficit sofar as we've paid them out (money).
+The last click we have to perform is only when the surplus is not the cursor
+the deficit wasn't the cursor but the surplus still has to have a stack.
+In this case we need to put back the stack that is in our cursor rightnow on the empty surplus slot.
+
+Last but not least we wrap around the stuff with the cursor I talked earlier about.
+
+### Inventory Locking
 Everytime we receive a GodPacket we can get new surplus and deficit and everytime we try to pay out.  
 Whenever the server sends an inventory update or the inventory is closed all surpluses and deficits are removed, the client will send us new ones.
