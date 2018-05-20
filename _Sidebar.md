@@ -3,6 +3,7 @@
 - [Compatibility](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Compatibility)
 - [Debug](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Debug)
 - [Properties](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Properties)
+- [How it works](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works-:tm:)
 - Protocol
    - [Encapsulation Protocol](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Encapsulation-Protocol)
    - PSPE
