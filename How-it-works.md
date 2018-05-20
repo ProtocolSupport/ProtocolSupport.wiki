@@ -72,5 +72,3 @@ To make the whole thing work we need to inject PS to handle the packets in the s
 
 ### Main Class
 The ProtocolSupport class inside the main package is where it all begins. This loads in the remaps, finds the platform, injects the packet stuff, registers the command, registers the custom listeners, registers the internal plugin channel, reads extra remaps from json and starts the Pocket Edition server.
-
-![ProtocolSupport - Connecting People](https://i.imgur.com/C5z5jdT.jpg)
