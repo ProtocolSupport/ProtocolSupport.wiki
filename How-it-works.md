@@ -35,7 +35,7 @@ This brings us to the way objects are written on the network. Some objects (heck
 ### Listeners
 Some things, like the sound of burning in fire is handled by the client in later versions. To make sure older versions still hear something, we actually hook into bukkit and send packets if we have an old client nearby. This is done inside the listeners/FeatureEmulation class. Inside the listeners package we also block /reload (this could cause things to get very unstable) and restrict multiplepassengers for when we have versions below 1.9 (they cannot be handled yet). We also listen to custom information requists from certain packets inside the InternalPluginMessageRequest class. When we have a non-full chunk send to PE for example it asks the server to resend a full chunk so it can be send correctly.
 
-# General Utils
+### General Utils
 The utils package contains mostly some utility objects such as custom maps and collection as well as some useful reflection utils, netty utils and chat serializers (?)
 
 ### Api
