@@ -2,6 +2,7 @@ This page serves as an overview to the workings of the ProtocolSupport plugin.
 We target each packet in random order. To see what a package is for specifically, please refer to the following list:
 (WIP)
 
+
 What you need to keep in mind is that PS is a plugin for bukkit. With a few exceptions we operate entirely between that a bukkit implementation forms a packet and actually sends it. (The protocol package houses all of this) In here we remap the packets (Living in the protocol/packet package). To transform a packet we do a few things. Sometimes order of things in a packet is the only change, or new versions get more information. In this case we just need to transform the packet. 
 
 ### Packets
@@ -16,6 +17,9 @@ The cache is housed splitted in protocol/storage/netcache.
 
 ### Custom Packets
 When one packet needs to be remapped to multiple packets, multiple can be added in the returning list. When you need to have multiple packets remapped to one, you might need to cache and return an empty list of packets on the first received packet and return the remapped packet with the last packet. Some packets are custom to a version (we see this especially in PE). These can be implemented from abstract ServerboundMiddlePacket and read in or ClientBoundMiddlePacket and written customly. In the pipeline they can be registered and they can remap to a list of middlepackets the server does understand.
+
+### Packet Handler
+Inside the protocol/packet/handler package there are some classes that help with handling packets. Especially done here is a replacement of the login chain that supports multiple versions.
 
 ### Packet Utils
 Inside the protocol/packet/util package we find utility types, some leftover serializers, metadata types, a lot of stuff about language remapping (i18n) and packet id remapping and spoofed data (bungeecord format).
