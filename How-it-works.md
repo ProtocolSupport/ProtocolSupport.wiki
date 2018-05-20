@@ -2,11 +2,11 @@ This page serves as an overview to the workings of the ProtocolSupport plugin.
 We target each packet in random order. To see what a package is for specifically,
 please refer to the following list:
 
-- ProtocolSupport
+- [protocolsupport](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#main-class)
   - [api](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#api)
   - [commands](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#commands)
   - [listeners](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#listeners)
-  - protocol
+  - [protocol](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packets)
     - [packets](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packets)
       - [handler](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packet-handler)
       - [middle](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packets)
