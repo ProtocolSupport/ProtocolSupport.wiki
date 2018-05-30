@@ -10,6 +10,11 @@ Delay in ms before connection is assumed as legacy ping (1.1 ping protocol)<br>
 Default: 1000
 Values: any integer
 
+**protocolsupport.chunksend18interval**<br>
+Delay in ms between chunk packet sending for 1.8 clients
+Default: 5
+Values: any integer
+
 **protocolsupport.compressionlevel**<br>
 Compression level which is used to compress packets
 Default: 3<br>
