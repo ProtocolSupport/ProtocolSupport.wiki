@@ -1,12 +1,12 @@
 There is a number of properties which you can use to attempt to tweak ProtocolSupport
 
 **protocolsupport.ping152delay**<br>
-Delay in ms before connection is assumed as 1.5.2 ping<br>
+Delay in ms before connection is assumed as 1.5.2 server ping<br>
 Default: 500<br>
 Values: any integer
 
 **protocolsupport.pinglegacydelay**<br>
-Delay in ms before connection is assumed as legacy ping (1.1 ping protocol)<br>
+Delay in ms before connection is assumed as legacy server ping (1.1 server ping protocol)<br>
 Default: 1000<br>
 Values: any integer
 
@@ -32,7 +32,7 @@ Values: pooled, unpooled
 
 **protocolsupport.loginthreads**<br>
 Number of threads that are used to process login packets<br>
-Note: Limiting number of threads is dangerous because Bukkit AsyncPlayerPreLoginEvent event and some ProtocolSupport events are fired from this threads, any plugins may not expect that number of threads may be limited.
+Note: Limiting number of threads is dangerous because Bukkit AsyncPlayerPreLoginEvent event and some ProtocolSupport events are fired from this threads, any plugins may not expect that number of threads may be limited <br>
 Default: Integer.MAX_VALUE<br>
 Values: any integer
 
