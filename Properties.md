@@ -20,16 +20,6 @@ Compression level which is used to compress packets
 Default: 3<br>
 Values: 0-10 (fastest->best)
 
-**protocolsupport.buffer**<br>
-Netty buffer property: use direct or heap memory<br>
-Default: direct<br>
-Values: direct, heap
-
-**protocolsupport.allocator**<br>
-Netty buffer property: use buffer pool or not<br>
-Default: pooled<br>
-Values: pooled, unpooled
-
 **protocolsupport.loginthreads**<br>
 Number of threads that are used to process login packets<br>
 Note: Limiting number of threads is dangerous because Bukkit AsyncPlayerPreLoginEvent event and some ProtocolSupport events are fired from this threads, any plugins may not expect that number of threads may be limited <br>
