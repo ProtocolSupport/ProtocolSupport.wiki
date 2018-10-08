@@ -2,22 +2,22 @@ This page serves as an overview to the workings of the ProtocolSupport plugin.
 We target each package in random order. To see what a package is for specifically,
 please refer to the following list:
 
-- [protocolsupport](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#main-class)
-  - [api](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#api)
-  - [commands](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#commands)
-  - [listeners](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#listeners)
-  - [protocol](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packets)
-    - [packets](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packets)
-      - [handler](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packet-handler)
-      - [middle](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packets)
-      - [middleimpl](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#middleimpl)
-    - [pipeline](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packets)
-    - [serliazer](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#type-serialization)
-    - [storage](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#networkdatacache)
-    - [typeremapper](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#type-remapping)
-    - [utils](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#packet-utils)
-  - [utils](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#general-utils)
-  - [zplatform](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#zplatform)
+- [protocolsupport](#main-class)
+  - [api](#api)
+  - [commands](#commands)
+  - [listeners](#listeners)
+  - [protocol](#packets)
+    - [packets](#packets)
+      - [handler](#packet-handler)
+      - [middle](#packets)
+      - [middleimpl](#middleimpl)
+    - [pipeline](#packets)
+    - [serliazer](#type-serialization)
+    - [storage](#networkdatacache)
+    - [typeremapper](#type-remapping)
+    - [utils](#packet-utils)
+  - [utils](#general-utils)
+  - [zplatform](#zplatform)
 
 What you need to keep in mind is that PS is a plugin for bukkit. With a few exceptions we operate entirely between that a bukkit implementation forms a packet and actually sends it. (The protocol package houses all of this) In here we remap the packets (Living in the protocol/packet package). To transform a packet we do a few things. Sometimes order of things in a packet is the only change, or new versions get more information. In this case we just need to transform the packet. 
 
