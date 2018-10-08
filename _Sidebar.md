@@ -1,5 +1,8 @@
 **ProtocolSupport**
 - [Home](https://github.com/ProtocolSupport/ProtocolSupport/wiki)
+- [User Guide](https://github.com/ProtocolSupport/ProtocolSupport/wiki/User-Guide)
+- [Contributing Guide](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Contributing-Guide)
+    - [Contributing PSPE](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Contributing-PSPE)
 - [Compatibility](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Compatibility)
 - [Debug](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Debug)
 - [Properties](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Properties)
