@@ -1,5 +1,5 @@
 This page serves as an overview to the workings of the ProtocolSupport plugin.
-We target each packet in random order. To see what a package is for specifically,
+We target each package in random order. To see what a package is for specifically,
 please refer to the following list:
 
 - [protocolsupport](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works#main-class)
