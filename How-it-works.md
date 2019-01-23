@@ -68,7 +68,7 @@ Inside the api package we have a meriad of api stuff that can be used to interac
 The commands package houses everything about the /protocolsupport command. Setting debug, listing player versions, detecting leakage etc.
 
 ### ZPlatform
-To make the whole thing work we need to inject PS to handle the packets in the server. This is done in the zplatform package. Here we wrap around itemstacks, have an abstracted place to create packets and injectors for spigot, glowstone and paperspigot. The pe package (zplatform/impl/pe) houses the server instatiator and custom compressors / decompressors to make the custom UDP RakNet server function. Bescides that it also houses the CreativeInventory and Crafting since currently these are packets that need to be compiled from bukkitdata and send at PE login.
+To make the whole thing work we need to inject PS to handle the packets in the server. This is done in the zplatform package. Here we wrap around itemstacks, have an abstracted place to create packets and injectors for spigot, glowstone and paperspigot. The pe package (zplatform/impl/pe) houses the server instatiator and custom compressors / decompressors to make the custom UDP RakNet server function. 
 
 ### Main Class
 The ProtocolSupport class inside the main package is where it all begins. This loads in the remaps, finds the platform, injects the packet stuff, registers the command, registers the custom listeners, registers the internal plugin channel, reads extra remaps from json and starts the Pocket Edition server.
