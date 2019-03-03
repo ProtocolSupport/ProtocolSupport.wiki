@@ -41,7 +41,7 @@ Amount of seconds for which not used satus thread is kept alive<br>
 Default: 60<br>
 Values: any integer
 
-**protocolsupport.replaceencoderdecoder**
+**protocolsupport.replaceencoderdecoder**<br>
 Replace standard encoders and decoders with protocolsupport ones (should produce less garbage)<br>
 Default: false<br>
 Values: true/false
