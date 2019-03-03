@@ -11,12 +11,12 @@ Default: 1000<br>
 Values: any integer
 
 **protocolsupport.chunksend18interval**<br>
-Delay in ms between chunk packet sending for 1.8 clients
+Delay in ms between chunk packet sending for 1.8 clients<br>
 Default: 5<br>
 Values: any integer
 
 **protocolsupport.compressionlevel**<br>
-Compression level which is used to compress packets
+Compression level which is used to compress packets<br>
 Default: 3<br>
 Values: 0-10 (fastest->best)
 
