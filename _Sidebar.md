@@ -4,9 +4,3 @@
 - [Debug](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Debug)
 - [Properties](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Properties)
 - [How it works](https://github.com/ProtocolSupport/ProtocolSupport/wiki/How-it-works)
-- Protocol
-   - [Encapsulation Protocol](https://github.com/ProtocolSupport/ProtocolSupport/wiki/Encapsulation-Protocol)
-   - PSPE
-       - [Fake Containers](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-Fake-Containers)
-       - [GodPacket](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-GodPacket)
-       - [Inventory Managing](https://github.com/ProtocolSupport/ProtocolSupport/wiki/PSPE:-Inventory-Managing)
