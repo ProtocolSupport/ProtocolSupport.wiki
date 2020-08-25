@@ -5,7 +5,7 @@
 **vbytearray** - byte array prefixed with length encoded as varint
 
 ## Handshake
-Before  actually sending any actual game packets the client should send data of this format:
+Before sending any actual game packets the client should send data of this format:
 * Always zero - byte
 * Encapsulation protocol version - varint (current version id is 1)
 * Has address data - boolean
